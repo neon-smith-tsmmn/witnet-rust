@@ -1,24 +1,17 @@
-//! TODO: doc
 use actix::prelude::*;
-use serde::Deserialize;
 
 use crate::actors::App;
+use crate::api;
 use crate::error;
 
-/// TODO: doc
-#[derive(Debug, Deserialize)]
-pub struct ImportSeed(pub ());
-
-impl ImportSeed {}
-
-impl Message for ImportSeed {
+impl Message for api::ImportSeedRequest {
     type Result = Result<(), error::Error>;
 }
 
-impl Handler<ImportSeed> for App {
+impl Handler<api::ImportSeedRequest> for App {
     type Result = Result<(), error::Error>;
 
-    fn handle(&mut self, _msg: ImportSeed, _ctx: &mut Self::Context) -> Self::Result {
+    fn handle(&mut self, _msg: api::ImportSeedRequest, _ctx: &mut Self::Context) -> Self::Result {
         unimplemented!()
     }
 }
