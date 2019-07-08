@@ -4,11 +4,11 @@ use crate::actors::App;
 use crate::api;
 
 impl Message for api::CreateDataReqRequest {
-    type Result = Result<(), api::Error>;
+    type Result = Result<api::CreateDataReqResponse, api::Error>;
 }
 
 impl Handler<api::CreateDataReqRequest> for App {
-    type Result = Result<(), api::Error>;
+    type Result = Result<api::CreateDataReqResponse, api::Error>;
 
     fn handle(
         &mut self,
