@@ -18,15 +18,16 @@ pub fn to_array(input: RadonBytes) -> Result<RadonArray, RadError> {
 
 #[test]
 fn test_as_float() {
-    use rmpv::Value;
+    use serde_cbor::value::Value;
 
     let radon_float = RadonFloat::from(std::f64::consts::PI);
-    let radon_bytes_error = RadonBytes::from(Value::from(String::from("Hello world!")));
-    let radon_bytes = RadonBytes::from(Value::from(std::f64::consts::PI));
+    let radon_bytes_error =
+        RadonBytes::from(Value::try_from(String::from("Hello world!")).unwrap());
+    let radon_bytes = RadonBytes::from(Value::try_from(std::f64::consts::PI).unwrap());
 
     assert_eq!(to_float(radon_bytes).unwrap(), radon_float);
     assert_eq!(
         &to_float(radon_bytes_error).unwrap_err().to_string(),
-        "Failed to decode RadonFloat from rmpv::Value"
+        "Failed to convert string to float with error message: invalid float literal"
     );
 }
