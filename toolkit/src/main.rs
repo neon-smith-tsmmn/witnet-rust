@@ -15,7 +15,7 @@
 //!
 //! ### As a Rust library
 //!
-//! The `lib` module contains helper functions that can be easily imported into other Rust projects
+//! The `lib.rs` file contains helper functions that can be easily imported into other Rust projects
 //! in order to create Witnet related software using Rust.
 
 use structopt::StructOpt;
@@ -23,8 +23,6 @@ use structopt::StructOpt;
 use cli::commands::Command;
 
 mod cli;
-pub mod errors;
-pub mod lib;
 
 /// The main entrypoint for the `witnet_toolkit` binary.
 ///
